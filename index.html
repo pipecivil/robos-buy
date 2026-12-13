@@ -118,7 +118,7 @@ function start(params) {
   var f = FEATURES[P.f];
   document.getElementById('fname').textContent = f ? f[P.l] : T('fallback');
   if (P.c) { document.getElementById('codeVal').textContent = P.c; document.getElementById('codeBox').hidden = false; }
-  else document.getElementById('codeAsk').hidden = false;
+  // 장비 화면에서 장비 코드를 뺐다(2026-12-13) — 주소로 오지 않으면 묻지도 않는다.
 }
 
 if (live && google.script.url) google.script.url.getLocation(function (loc) { start(loc.parameter || {}); });
