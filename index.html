@@ -96,11 +96,10 @@ var KO = {
 };
 var P = { c: '', f: '', l: 'ko' };
 var live = typeof google !== 'undefined' && google.script && google.script.run;
-// GitHub Pages 로 올린 판의 메일 길.
-//  GAS_URL  pipeciviljin@gmail.com 으로 올린 Apps Script 웹 앱(…/exec) — 그 Gmail 에서 pipecivil@naver.com 으로 보낸다.
-//  비어 있으면 FormSubmit(무료)로 FORM_TO 에 보낸다 — 보내는 이는 FormSubmit 주소가 된다.
-var GAS_URL = '';
-var FORM_TO = 'cGlwZWNpdmlsQG5hdmVyLmNvbQ==';
+// GitHub Pages 로 올린 판은 Vercel 서버 함수(web/purchase/server)로 보낸다 —
+// 그 서버가 pipeciviljin@gmail.com(앱 비밀번호)에서 pipecivil@naver.com 으로 메일을 보낸다.
+// 받는 주소는 서버 설정에만 있고 이 페이지에는 없다.
+var MAIL_API = 'https://robos-buy-mail.vercel.app/api/inquiry';
 var pages = !live && location.protocol !== 'file:';
 
 function T(k) { return (P.l === 'en' ? EN : KO)[k]; }
@@ -145,25 +144,9 @@ document.getElementById('f').addEventListener('submit', function (e) {
   function bad(msg) { err.textContent = typeof msg === 'string' ? msg : T('fail'); btn.disabled = false; btn.textContent = label; }
 
   if (live) google.script.run.withSuccessHandler(ok).withFailureHandler(function () { bad(); }).submitInquiry(d);
-  else if (pages && GAS_URL) {
-    fetch(GAS_URL, { method: 'POST', body: JSON.stringify(d) })
-      .then(function (r) { return r.json(); }).then(ok).catch(function () { bad(); });
-  }
   else if (pages) {
-    if (d.website) { ok({ ok: true }); return; }
-    var to = /^[A-Za-z0-9+/=]+$/.test(FORM_TO) && FORM_TO.length > 20 && FORM_TO.slice(-1) === '=' ? atob(FORM_TO) : FORM_TO;
-    var fname = (FEATURES[d.feature] || {}).ko || d.feature || '(모름)';
-    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: '[로보캠 S 구매 문의] ' + fname + ' — ' + d.company + ' ' + d.person + (d.code ? ' (장비 ' + d.code + ')' : ''),
-        _template: 'table', _captcha: 'false',
-        '기능': fname, '업체명': d.company, '담당자': d.person, '전화번호': d.phone,
-        '장비 코드': d.code || '(없음)', '페이지 말': d.lang
-      })
-    }).then(function (r) { return r.json(); })
-      .then(function (j) { ok({ ok: j && (j.success === true || j.success === 'true') }); })
-      .catch(function () { bad(); });
+    fetch(MAIL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); }).then(ok).catch(function () { bad(); });
   }
   else setTimeout(function () { console.log('미리보기 — 보낼 값', d); ok({ ok: true }); }, 400);   // 미리보기
 });
