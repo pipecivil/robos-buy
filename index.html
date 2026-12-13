@@ -97,7 +97,7 @@ var KO = {
 var P = { c: '', f: '', l: 'ko' };
 var live = typeof google !== 'undefined' && google.script && google.script.run;
 // GitHub Pages 로 올린 판은 Vercel 서버 함수(web/purchase/server)로 보낸다 —
-// 그 서버가 pipeciviljin@gmail.com(앱 비밀번호)에서 pipecivil@naver.com 으로 메일을 보낸다.
+// 그 서버가 Gmail(앱 비밀번호)로 메일을 보낸다 — 주소는 server/README 와 Vercel 설정에.
 // 받는 주소는 서버 설정에만 있고 이 페이지에는 없다.
 var MAIL_API = 'https://robos-buy-mail.vercel.app/api/inquiry';
 var pages = !live && location.protocol !== 'file:';
