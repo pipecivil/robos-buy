@@ -96,9 +96,11 @@ var KO = {
 };
 var P = { c: '', f: '', l: 'ko' };
 var live = typeof google !== 'undefined' && google.script && google.script.run;
-// GitHub Pages 로 올린 판은 FormSubmit(무료)로 메일을 보낸다. 받는 곳은 아래 값 —
-// 활성화 뒤 FormSubmit 이 준 무작위 별명으로 바꾸면 주소가 페이지에 안 남는다 (README).
-var FORM_TO = 'YWlqb2huamluQGdtYWlsLmNvbQ==';
+// GitHub Pages 로 올린 판의 메일 길.
+//  GAS_URL  pipeciviljin@gmail.com 으로 올린 Apps Script 웹 앱(…/exec) — 그 Gmail 에서 pipecivil@naver.com 으로 보낸다.
+//  비어 있으면 FormSubmit(무료)로 FORM_TO 에 보낸다 — 보내는 이는 FormSubmit 주소가 된다.
+var GAS_URL = '';
+var FORM_TO = 'cGlwZWNpdmlsQG5hdmVyLmNvbQ==';
 var pages = !live && location.protocol !== 'file:';
 
 function T(k) { return (P.l === 'en' ? EN : KO)[k]; }
@@ -117,7 +119,7 @@ function start(params) {
   }
   var f = FEATURES[P.f];
   document.getElementById('fname').textContent = f ? f[P.l] : T('fallback');
-  if (P.c) { document.getElementById('codeVal').textContent = P.c; document.getElementById('codeBox').hidden = false; }
+  // 장비 코드는 QR 주소로 받아 조용히 함께 보낸다 — 화면에는 내지 않는다(2026-12-13 사용자).
   // 장비 화면에서 장비 코드를 뺐다(2026-12-13) — 주소로 오지 않으면 묻지도 않는다.
 }
 
@@ -143,6 +145,10 @@ document.getElementById('f').addEventListener('submit', function (e) {
   function bad(msg) { err.textContent = typeof msg === 'string' ? msg : T('fail'); btn.disabled = false; btn.textContent = label; }
 
   if (live) google.script.run.withSuccessHandler(ok).withFailureHandler(function () { bad(); }).submitInquiry(d);
+  else if (pages && GAS_URL) {
+    fetch(GAS_URL, { method: 'POST', body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); }).then(ok).catch(function () { bad(); });
+  }
   else if (pages) {
     if (d.website) { ok({ ok: true }); return; }
     var to = /^[A-Za-z0-9+/=]+$/.test(FORM_TO) && FORM_TO.length > 20 && FORM_TO.slice(-1) === '=' ? atob(FORM_TO) : FORM_TO;
