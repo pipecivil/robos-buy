@@ -42,8 +42,8 @@
 <body>
 <div class="wrap">
   <div class="hero">
-    <div class="brand">ROBOCAM S · <span data-t="addon">추가 기능</span></div>
-    <h1 id="fname">추가 기능</h1>
+    <div class="brand">ROBOCAM S · <span data-t="addon">로보S 옵션 기능</span></div>
+    <h1 id="fname">로보S 옵션 기능</h1>
     <p data-t="lead">남겨 주시면 담당자가 전화드립니다.</p>
   </div>
 
@@ -80,19 +80,34 @@
 </div>
 
 <script>
-var FEATURES = { 'dwg-viewer': { ko: '도면 보기', en: 'Drawing Viewer' } };
+var FEATURES = {
+  'dwg-viewer': { ko: '도면(DWG) 보기', en: 'Drawing (DWG) Viewer' },
+  'rec-720p': { ko: '영상 저용량 저장', en: 'Compact Recording' },
+  'phone-remote': { ko: '리모트 컨트롤', en: 'Remote Control' },
+  'remote-view': { ko: '리모트 뷰', en: 'Remote View' },
+  'remote-all': { ko: '리모트 ALL', en: 'Remote ALL' },
+  'remote-voice': { ko: '리모트 보이스', en: 'Remote Voice' },
+  'remote-all-voice': { ko: '리모트 ALL + 보이스', en: 'Remote ALL + Voice' },
+  'remote-talk': { ko: '무전기', en: 'Walkie-Talkie' },
+  'sw-support': { ko: '소프트웨어 지원', en: 'Software Support' },
+  'hw-longrange-300m': { ko: '300M 장거리', en: '300 m Long Range' },
+  'hw-reel-footswitch': { ko: '권취기 풋 스위치', en: 'Reel Foot Switch' },
+  'hw-reel-battery': { ko: '배터리 장착 권취기', en: 'Battery-Powered Reel' },
+  'hw-rear-camera': { ko: '후방카메라', en: 'Rear Camera' },
+  'ai-autodrive': { ko: '자율주행', en: 'Autonomous Driving' }
+};
 var EN = {
-  addon: 'Add-on', lead: 'Leave your details and we will call you back.', code: 'Device code',
+  addon: 'RoboS Options', lead: 'Leave your details and we will call you back.', code: 'Device code',
   codeAsk: 'Device code (8 characters on the screen — leave blank if unsure)',
   company: 'Company', person: 'Contact name', phone: 'Phone number', send: 'Request a call back',
   privacy: 'We use these details only to call you about your purchase.',
   doneH: 'Request received', doneP: 'We will call you shortly. If you are near the device, we can turn it on right away.',
   need: 'Please fill in company, name and phone number.', phoneBad: 'Please check the phone number.',
-  fail: 'Could not send. Please try again in a moment.', sending: 'Sending…', fallback: 'Add-on'
+  fail: 'Could not send. Please try again in a moment.', sending: 'Sending…', fallback: 'RoboS Option'
 };
 var KO = {
   need: '업체명 · 담당자 이름 · 전화번호를 모두 넣어 주세요.', phoneBad: '전화번호를 다시 봐 주세요.',
-  fail: '보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.', sending: '보내는 중…', fallback: '추가 기능'
+  fail: '보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.', sending: '보내는 중…', fallback: '로보S 옵션 기능'
 };
 var P = { c: '', f: '', l: 'ko' };
 var live = typeof google !== 'undefined' && google.script && google.script.run;
